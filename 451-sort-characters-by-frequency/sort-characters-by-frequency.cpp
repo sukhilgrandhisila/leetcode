@@ -3,16 +3,13 @@ public:
     string frequencySort(string s) {
         unordered_map<char,int> mp;
         for (auto k:s) mp[k]++;
-        vector<pair<char,int>> v;
-        for (auto k:mp) v.push_back({k.first,k.second});
-        sort(v.begin(),v.end(),[] (pair<char,int> p1,pair<char,int> p2) {
-            return p1.second > p2.second;
-        });
+        vector<vector<char>> v(s.size() + 1);
+        for (auto k:mp) {
+            v[k.second].push_back(k.first);
+        }
         string ans = "";
-        for (auto k:v) {
-            for (int i = 0 ; i< k.second ; i++) {
-                ans+=k.first;
-            }
+        for (int i = v.size() - 1; i >= 0 ; i--) {
+            for (auto c:v[i]) ans+=string(i,c);
         }
         return ans;
     }
