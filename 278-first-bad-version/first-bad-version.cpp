@@ -3,18 +3,15 @@
 
 class Solution {
 public:
-    Solution() {
-        std::atexit([]() { std::ofstream("display_runtime.txt") << "0"; });
-    }
     int firstBadVersion(int n) {
-        int low = 0;
+        int low = 1;
         int high = n;
-        int ans = INT_MAX;
+        int ans = -1;
         while (low <= high) {
-            int mid = low + (high - low) / 2;
+            int mid = low + (high - low)/2;
             if (isBadVersion(mid)) {
-                ans = mid;
                 high = mid - 1;
+                ans = mid;
             } else {
                 low = mid + 1;
             }
